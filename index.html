@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coro Góspel en Getafe | Song For My Father (SFMF)</title>
+<meta name="description" content="Song For My Father, coro góspel de Getafe: conciertos solidarios con músicos en directo en la Comunidad de Madrid.">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+:root{--noche:#24103f;--vino:#6d1f5c;--oro:#ffc54d;--papel:#fbf8ff;--tinta:#24103f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--tinta);font:1.1rem/1.65 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:'Young Serif',Georgia,serif;font-weight:400;line-height:1.1;margin:0 0 1rem}
+h1{font-size:clamp(2.8rem,8vw,5.6rem)}
+h2{font-size:clamp(2rem,5vw,3rem)}
+.ancho{width:min(68rem,100% - 2.5rem);margin:auto}
+nav{position:sticky;top:0;background:var(--noche);z-index:2}
+nav .ancho{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;padding:.8rem 0}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{margin-right:auto;color:var(--oro);font-weight:600}
+a:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+header{background:radial-gradient(circle at 75% 110%,#e8702a 0,var(--vino) 30%,var(--noche) 68%);color:#fff;overflow:hidden}
+header .ancho{display:grid;gap:3rem;padding:4rem 0 0;align-items:end}
+.texto{padding-bottom:4rem}
+.arco{height:26rem;border-radius:20rem 20rem 0 0;border:3px solid var(--oro);border-bottom:0;padding:.7rem .7rem 0}
+.arco div{height:100%;border-radius:20rem 20rem 0 0;overflow:hidden;background:repeating-conic-gradient(from -90deg at 50% 100%,#ffc54d 0 6deg,#e8702a 6deg 12deg)}
+.arco img{width:100%;height:100%;object-fit:cover}
+.boton{display:inline-block;background:var(--oro);color:var(--noche);padding:.8rem 1.6rem;border-radius:3rem;font-weight:600;text-decoration:none;margin:0 .5rem .5rem 0}
+.hueco{background:transparent;color:#fff;border:2px solid #fff}
+section{padding:5rem 0;scroll-margin-top:3rem}
+.dos{display:grid;gap:2rem}
+.grande{font:1.6rem/1.45 'Young Serif',Georgia,serif;color:var(--vino)}
+#agenda{background:var(--noche);color:#fff}
+.concierto{display:grid;gap:1rem;border-top:2px solid var(--oro);border-bottom:2px solid var(--oro);padding:2rem 0}
+.concierto h3{font-size:1.8rem;color:var(--oro);margin:0}
+.datos{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem 3rem}
+.datos b{display:block;font:2.5rem 'Young Serif',Georgia,serif;color:var(--oro)}
+#unete{background:var(--oro)}
+#unete .boton{background:var(--noche);color:#fff}
+footer{background:var(--noche);color:#fff;padding:2rem 0}
+@media(min-width:48rem){header .ancho,.dos{grid-template-columns:1.3fr 1fr}}
+@media(max-width:35rem){.datos{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="ancho"><a href="#inicio">SFMF</a><a href="#coro">El coro</a><a href="#agenda">Conciertos</a><a href="#unete">Únete</a><a href="#contacto">Contacto</a></div></nav>
+<header id="inicio"><div class="ancho">
+  <div class="texto">
+    <h1>Song For My Father</h1>
+    <p>Coro góspel de Getafe. Voces y músicos en directo para transformar, ayudar y unir.</p>
+    <a class="boton" href="#agenda">Ver conciertos</a><a class="boton hueco" href="#contacto">Contratar o colaborar</a>
+  </div>
+  <!-- Para poner vuestra foto, subid al repositorio un archivo llamado coro.jpg -->
+  <div class="arco" aria-hidden="true"><div><img src="coro.jpg" alt="" onerror="this.remove()"></div></div>
+</div></header>
+
+<section id="coro"><div class="ancho">
+  <div class="dos">
+    <div><h2>Góspel con compromiso</h2>
+    <p class="grande">Nacimos en Getafe hace más de quince años y desde entonces hemos cantado por toda la Comunidad de Madrid y otros puntos de España.</p></div>
+    <div><p>Somos una asociación sin ánimo de lucro. Organizamos conciertos solidarios en colaboración con ONG y asociaciones culturales.</p>
+    <p>Nos dirige <strong>Marta Morales</strong>, soprano de amplia trayectoria y coach vocal. La mayoría de nuestros conciertos cuentan con batería, bajo y teclado.</p></div>
+  </div>
+  <ul class="datos">
+    <li><b>+15</b>años cantando</li>
+    <li><b>~30</b>voces de distintas edades</li>
+    <li><b>3</b>instrumentos en directo</li>
+  </ul>
+</div></section>
+
+<section id="agenda"><div class="ancho">
+  <h2>Próximos conciertos</h2>
+  <article class="concierto">
+    <h3>Pronto anunciaremos nuevas fechas</h3>
+    <p>Escríbenos si quieres que te avisemos o si tu asociación quiere organizar un concierto solidario.</p>
+  </article>
+  <!-- Para anunciar un concierto, sustituid el bloque de arriba por este:
+  <article class="concierto">
+    <h3>Nombre del concierto</h3>
+    <p>Sábado 00 de mes de 2027, 00:00 h<br>Sala y dirección, Getafe<br>Entrada: precio</p>
+  </article>
+  -->
+</div></section>
+
+<section id="unete"><div class="ancho dos">
+  <h2>¿Te apetece cantar góspel?</h2>
+  <div><p>Cuéntanos quién eres y te informaremos sobre los ensayos y cómo entrar en el coro.</p>
+  <a class="boton" href="#contacto">Quiero cantar</a></div>
+</div></section>
+
+<section id="contacto"><div class="ancho">
+  <h2>Hablemos</h2>
+  <!-- CAMBIAD la dirección en los dos sitios -->
+  <p class="grande"><a href="mailto:correo@ejemplo.com">correo@ejemplo.com</a></p>
+  <p>Conciertos, colaboraciones solidarias y nuevas voces.</p>
+</div></section>
+<footer><div class="ancho">© 2026 Song For My Father Gospel Choir, Getafe</div></footer>
+</body>
+</html>
