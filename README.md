@@ -2,12 +2,13 @@
 
 ## Cambiar contenidos
 
-Casi todo lo del día a día está en `datos.js`: correo, redes sociales, conciertos, cartel, historia de la portada y vídeos.
+Casi todo lo del día a día está en `datos.js`: correo del formulario, conciertos, cartel, historia de la portada y vídeos.
 En GitHub: abre `datos.js`, pulsa el lápiz, edita y guarda con "Commit changes". La web se actualiza en un par de minutos.
 
 ## Resto de archivos
 
 - `index.html`, `el-coro.html`, `conciertos.html`, `escuchanos.html`, `unete.html`, `contacto.html`: textos de cada página.
+- Las redes, el correo visible y las preguntas frecuentes están al final de cada página, dentro de `<footer>`. Si cambias algo ahí, repítelo en todas.
 - `404.html`: página que aparece cuando un enlace no existe.
 - `estilos.css`: diseño. Los colores están al principio.
 - `script.js`: menú, agenda, historia, vídeos, formulario y visor de fotos.

@@ -5,19 +5,13 @@
 
 const DATOS = {
 
-  /* Correo del coro. Mientras esté vacío, el formulario no puede enviar nada. */
-  correo: "",
-
-  /* Redes sociales: pega la dirección completa. Las vacías no se muestran. */
-  redes: {
-    Instagram: "",
-    Facebook: "",
-    YouTube: ""
-  },
+  /* Correo del coro: aquí llegan los mensajes del formulario. */
+  correo: "corosfmf@gmail.com",
 
   /* Conciertos. Copia un bloque por concierto. La fecha va como año-mes-día.
      Al pasar la fecha, cada uno baja solo a "Conciertos anteriores".
-     "enlace" (venta de entradas o información) puede quedarse vacío. */
+     "enlace" (venta de entradas o información) puede quedarse vacío.
+     Si se agotan las entradas, añade agotado: true, como en el de Pinto. */
   conciertos: [
     {
       fecha: "2026-12-13",
@@ -49,6 +43,7 @@ const DATOS = {
       titulo: "Teatro Francisco Rabal de Pinto",
       lugar: "C/ Alpujarras, s/n, Pinto",
       entrada: "Entrada: 6 € en taquilla (4 € reducida)",
+      agotado: true,
       enlace: ""
     },
     {
@@ -83,6 +78,7 @@ const DATOS = {
      - Subido aquí: { titulo: "...", archivo: "video.mp4", imagen: "video.webp" }
        (GitHub no admite archivos de más de 25 MB desde el navegador) */
   videos: [
+    { titulo: "Muestra del concierto de junio de 2025", enlace: "https://www.youtube.com/watch?v=F-D0XCwR_ss" },
     { titulo: "En concierto, grabado en 360 grados", archivo: "video-concierto.mp4", imagen: "video-concierto.webp" },
     { titulo: "Un día con el coro en Villancicos en Sol", archivo: "video-navidad-sol.mp4", imagen: "video-navidad-sol.webp" }
   ]

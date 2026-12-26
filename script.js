@@ -50,9 +50,10 @@
       info.append(crear("h3", "", c.titulo),
         crear("p", "", mayus(c.dia.toLocaleDateString("es-ES", { weekday: "long" })) + (c.hora ? " a las " + c.hora : "")),
         crear("p", "", c.lugar));
-      if (c.entrada) info.append(crear("p", "agenda-entrada", c.entrada));
+      if (c.agotado) info.append(crear("p", "agenda-agotado", "Entradas agotadas"));
+      else if (c.entrada) info.append(crear("p", "agenda-entrada", c.entrada));
       li.append(fecha, info);
-      if (esWeb(c.enlace)) {
+      if (esWeb(c.enlace) && !c.agotado) {
         const a = crear("a", "boton boton-rojo", "Entradas e información");
         a.href = c.enlace;
         a.setAttribute("aria-label", "Entradas e información de " + c.titulo);
@@ -121,8 +122,8 @@
       if (paginas[i].video) medios[i].currentTime = 0;
       const p = paginas[i];
       pie.replaceChildren(crear("p", "historia-texto", p.texto));
-      if (p.proximo && proximos[0]) {
-        const c = proximos[0];
+      const c = proximos.find((x) => !x.agotado);
+      if (p.proximo && c) {
         pie.append(crear("p", "", mayus(c.dia.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" }).replace(",", "")) + (c.hora ? " a las " + c.hora : "") + ". " + c.titulo));
       }
       if (p.boton && p.enlace) { const a = crear("a", "boton boton-rojo", p.boton); a.href = p.enlace; pie.append(a); }
@@ -174,11 +175,15 @@
         rejilla.append(fig);
         return;
       }
-      const id = idVideo(v.enlace), fig = crear("figure"), b = crear("button", "video");
+      const id = idVideo(v.enlace), fig = crear("figure", "video-youtube"), b = crear("button", "video");
       b.type = "button";
       b.setAttribute("aria-label", "Reproducir " + v.titulo);
       const img = crear("img");
-      img.src = "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg"; img.alt = ""; img.loading = "lazy";
+      img.alt = ""; img.loading = "lazy";
+      const sinHD = () => { img.onload = img.onerror = null; img.src = "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg"; };
+      img.onload = () => { if (img.naturalWidth < 200) sinHD(); };
+      img.onerror = sinHD;
+      img.src = "https://i.ytimg.com/vi/" + id + "/maxresdefault.jpg";
       b.append(img, crear("span", "play"));
       b.addEventListener("click", () => {
         const f = crear("iframe", "video");
@@ -190,21 +195,6 @@
       rejilla.append(fig);
     });
     caja.replaceChildren(rejilla);
-  });
-
-  /* Correo y redes */
-  $$("[data-correo]").forEach((caja) => {
-    if (!D.correo) return;
-    const a = crear("a", "", D.correo);
-    a.href = "mailto:" + D.correo;
-    caja.append(a); caja.hidden = false;
-  });
-  $$("[data-redes]").forEach((caja) => {
-    Object.entries(D.redes || {}).filter(([, u]) => esWeb(u)).forEach(([nombre, u]) => {
-      const a = crear("a", "", nombre);
-      a.href = u; a.rel = "me noopener"; a.target = "_blank";
-      caja.append(a); caja.hidden = false;
-    });
   });
 
   /* Formulario: prepara el mensaje en el programa de correo del visitante */
