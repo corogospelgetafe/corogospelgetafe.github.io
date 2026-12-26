@@ -28,10 +28,11 @@
 
   /* Conciertos */
   const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
-  const proximos = (D.conciertos || [])
-    .map((c) => ({ ...c, dia: new Date(c.fecha + "T00:00:00") }))
-    .filter((c) => c.dia >= hoy)
-    .sort((a, b) => a.dia - b.dia);
+  const aDia = (f) => new Date(f + "T00:00:00");
+  const mayus = (t) => t[0].toUpperCase() + t.slice(1);
+  const todos = (D.conciertos || []).map((c) => ({ ...c, dia: aDia(c.fecha) })).sort((a, b) => a.dia - b.dia);
+  const proximos = todos.filter((c) => c.dia >= hoy);
+  const anteriores = todos.filter((c) => c.dia < hoy).reverse();
   $$("[data-conciertos]").forEach((caja) => {
     if (!proximos.length) return;
     const max = Number(caja.dataset.conciertos) || Infinity;
@@ -46,9 +47,10 @@
         crear("span", "", String(c.dia.getFullYear()))
       );
       const info = crear("div", "agenda-info");
-      const semana = c.dia.toLocaleDateString("es-ES", { weekday: "long" });
-      info.append(crear("h3", "", c.titulo), crear("p", "", c.lugar),
-        crear("p", "", semana[0].toUpperCase() + semana.slice(1) + (c.hora ? " a las " + c.hora : "")));
+      info.append(crear("h3", "", c.titulo),
+        crear("p", "", mayus(c.dia.toLocaleDateString("es-ES", { weekday: "long" })) + (c.hora ? " a las " + c.hora : "")),
+        crear("p", "", c.lugar));
+      if (c.entrada) info.append(crear("p", "agenda-entrada", c.entrada));
       li.append(fecha, info);
       if (esWeb(c.enlace)) {
         const a = crear("a", "boton boton-rojo", "Entradas e información");
@@ -60,14 +62,118 @@
     });
     caja.replaceChildren(lista);
   });
+  $$("[data-anteriores]").forEach((caja) => {
+    if (!anteriores.length) return;
+    const lista = crear("ul", "anteriores");
+    anteriores.forEach((c) => {
+      const li = crear("li"), t = crear("time", "", c.dia.toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" }));
+      t.dateTime = c.fecha;
+      li.append(t, crear("span", "", c.titulo));
+      lista.append(li);
+    });
+    caja.append(lista); caja.hidden = false;
+  });
+  $$("[data-cartel]").forEach((caja) => {
+    const c = D.cartel;
+    if (!c || !c.imagen || (c.hasta && aDia(c.hasta) < hoy)) return;
+    const a = crear("a"), img = crear("img");
+    a.href = c.imagen; img.src = c.imagen; img.alt = c.texto || "Cartel de los próximos conciertos";
+    a.append(img); caja.append(a); caja.hidden = false;
+  });
+
+  /* Historia de la portada */
+  $$("[data-historia]").forEach((caja) => {
+    const paginas = (D.historia || []).filter((p) => p.video || p.foto);
+    if (!paginas.length) return;
+    const DURA_FOTO = 7000;
+    const barras = crear("div", "historia-barras"), pie = crear("div", "historia-pie");
+    const btn = (clase, nombre) => { const b = crear("button", clase); b.type = "button"; b.setAttribute("aria-label", nombre); return b; };
+    const atras = btn("historia-atras", "Anterior"), adelante = btn("historia-adelante", "Siguiente");
+    const pausa = btn("historia-pausa", "Pausar"), sonido = crear("button", "historia-sonido", "Activar sonido");
+    sonido.type = "button";
+    let i = 0, quieto = matchMedia("(prefers-reduced-motion: reduce)").matches, visible = false, mudo = true, pasado = 0, antes = 0;
+    const medios = paginas.map((p) => {
+      barras.append(crear("i"));
+      const m = crear(p.video ? "video" : "img");
+      if (p.video) {
+        m.muted = true; m.playsInline = true; m.preload = "none"; m.src = p.video;
+        if (p.imagen) m.poster = p.imagen;
+        m.addEventListener("ended", () => ir(i + 1));
+      } else { m.src = p.foto; m.alt = ""; m.loading = "lazy"; }
+      m.hidden = true;
+      return m;
+    });
+    const estado = () => {
+      const m = medios[i], anda = visible && !quieto;
+      if (paginas[i].video) {
+        m.muted = mudo;
+        if (anda) m.play().catch(() => { if (!mudo) { mudo = true; estado(); } }); else m.pause();
+      }
+      pausa.classList.toggle("parada", quieto);
+      pausa.setAttribute("aria-label", quieto ? "Reproducir" : "Pausar");
+      sonido.textContent = mudo ? "Activar sonido" : "Quitar sonido";
+      sonido.hidden = !paginas[i].video;
+    };
+    const ir = (n) => {
+      if (paginas[i].video) medios[i].pause();
+      i = (n + paginas.length) % paginas.length; pasado = 0;
+      medios.forEach((m, k) => { m.hidden = k !== i; });
+      if (paginas[i].video) medios[i].currentTime = 0;
+      const p = paginas[i];
+      pie.replaceChildren(crear("p", "historia-texto", p.texto));
+      if (p.proximo && proximos[0]) {
+        const c = proximos[0];
+        pie.append(crear("p", "", mayus(c.dia.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" }).replace(",", "")) + (c.hora ? " a las " + c.hora : "") + ". " + c.titulo));
+      }
+      if (p.boton && p.enlace) { const a = crear("a", "boton boton-rojo", p.boton); a.href = p.enlace; pie.append(a); }
+      [...barras.children].forEach((b, k) => b.style.setProperty("--p", k < i ? 1 : 0));
+      const sig = medios[i + 1];
+      if (sig && paginas[i + 1].video && visible) sig.preload = "auto";
+      estado();
+    };
+    const reloj = (t) => {
+      const m = medios[i], dt = t - antes; antes = t;
+      let parte;
+      if (paginas[i].video) parte = m.duration ? m.currentTime / m.duration : 0;
+      else {
+        if (visible && !quieto && dt < 500 && !caja.contains(document.activeElement)) pasado += dt;
+        parte = pasado / DURA_FOTO;
+      }
+      barras.children[i].style.setProperty("--p", Math.min(parte, 1));
+      if (!paginas[i].video && parte >= 1) ir(i + 1);
+      if (visible) requestAnimationFrame(reloj);
+    };
+    atras.onclick = () => ir(i - 1);
+    adelante.onclick = () => ir(i + 1);
+    pausa.onclick = () => { quieto = !quieto; estado(); };
+    sonido.onclick = () => { mudo = !mudo; if (!mudo) quieto = false; estado(); };
+    caja.replaceChildren(...medios, atras, adelante, barras, pausa, sonido, pie);
+    ir(0);
+    new IntersectionObserver(([e]) => {
+      const v = e.intersectionRatio >= .5;
+      if (v === visible) return;
+      visible = v; estado();
+      if (v) requestAnimationFrame((t) => { antes = t; reloj(t); });
+    }, { threshold: [0, .5] }).observe(caja);
+  });
 
   /* Vídeos: YouTube solo se carga cuando alguien pulsa */
   const idVideo = (u) => ((u || "").match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/) || [])[1];
-  const videos = (D.videos || []).filter((v) => idVideo(v.enlace));
+  const videos = (D.videos || []).filter((v) => v.archivo || idVideo(v.enlace));
   $$("[data-videos]").forEach((caja) => {
     if (!videos.length) return;
     const rejilla = crear("div", "videos");
     videos.forEach((v) => {
+      if (v.archivo) {
+        const fig = crear("figure", "video-propio"), m = crear("video");
+        m.src = v.archivo; m.controls = true; m.playsInline = true; m.preload = "none";
+        if (v.imagen) m.poster = v.imagen;
+        m.setAttribute("aria-label", v.titulo);
+        m.addEventListener("play", () => $$("video", rejilla).forEach((o) => { if (o !== m) o.pause(); }));
+        fig.append(m, crear("figcaption", "", v.titulo));
+        rejilla.append(fig);
+        return;
+      }
       const id = idVideo(v.enlace), fig = crear("figure"), b = crear("button", "video");
       b.type = "button";
       b.setAttribute("aria-label", "Reproducir " + v.titulo);

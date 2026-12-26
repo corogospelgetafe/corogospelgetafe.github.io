@@ -2,7 +2,7 @@
 
 ## Cambiar contenidos
 
-Casi todo lo del día a día está en `datos.js`: correo, redes sociales, conciertos y vídeos de YouTube.
+Casi todo lo del día a día está en `datos.js`: correo, redes sociales, conciertos, cartel, historia de la portada y vídeos.
 En GitHub: abre `datos.js`, pulsa el lápiz, edita y guarda con "Commit changes". La web se actualiza en un par de minutos.
 
 ## Resto de archivos
@@ -10,6 +10,7 @@ En GitHub: abre `datos.js`, pulsa el lápiz, edita y guarda con "Commit changes"
 - `index.html`, `el-coro.html`, `conciertos.html`, `escuchanos.html`, `unete.html`, `contacto.html`: textos de cada página.
 - `404.html`: página que aparece cuando un enlace no existe.
 - `estilos.css`: diseño. Los colores están al principio.
-- `script.js`: menú, agenda, vídeos, formulario y visor de fotos.
+- `script.js`: menú, agenda, historia, vídeos, formulario y visor de fotos.
 - `*.webp`: fotos. Cada una tiene una versión `-800` para móvil. Para cambiar una foto, sustituye las dos con el mismo nombre.
+- `historia-*.mp4` y `video-*.mp4`: vídeos. Cada uno tiene su imagen `.webp` de espera.
 - `compartir.jpg`: imagen que se ve al compartir la web en WhatsApp o redes.
