@@ -6,15 +6,79 @@
 <title>Contacto | Song For My Father, Getafe</title>
 <meta name="description" content="Contacta con el coro góspel SFMF de Getafe.">
 <link rel="canonical" href="https://corogospelgetafe.github.io/contacto.html">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Young+Serif&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#171a4a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Contacto | Song For My Father, Getafe">
+<meta property="og:description" content="Contacta con el coro góspel SFMF de Getafe.">
+<meta property="og:url" content="https://corogospelgetafe.github.io/contacto.html">
+<meta property="og:image" content="https://corogospelgetafe.github.io/compartir.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fuente-titulos.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilos.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="datos.js" defer></script>
+<script src="script.js" defer></script>
 </head>
-<body class="interior">
-<nav><a href="./">Inicio</a><a href="el-coro.html">El coro</a><a href="conciertos.html">Conciertos</a><a href="escuchanos.html">Escúchanos</a><a href="unete.html">Únete</a><a href="contacto.html">Contacto</a></nav>
-<main><section>
-<h1>Contacto</h1>
-<div><p>Conciertos, colaboraciones y nuevas voces:</p><p><a href="mailto:correo@ejemplo.com">correo@ejemplo.com</a></p></div>
-</section></main>
-<footer>© 2026 Song For My Father Gospel Choir, Getafe</footer>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <a class="marca" href="./"><img src="logo.webp" width="640" height="549" alt="Song For My Father, inicio"></a>
+  <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+  <nav class="menu" id="menu" aria-label="Principal">
+    <a href="./">Inicio</a>
+    <a href="el-coro.html">El coro</a>
+    <a href="conciertos.html">Conciertos</a>
+    <a href="escuchanos.html">Escúchanos</a>
+    <a href="unete.html">Únete</a>
+    <a href="contacto.html" aria-current="page">Contacto</a>
+  </nav>
+</header>
+
+<main id="contenido">
+<div class="titular">
+  <h1>Contacto</h1>
+  <p>Escríbenos para conciertos, colaboraciones o para cantar con nosotros.</p>
+</div>
+
+<section class="seccion">
+  <div class="duo" style="align-items:start">
+    <form class="formulario" id="formulario">
+      <label>Motivo
+        <select name="motivo">
+          <option data-motivo="cantar">Quiero cantar en el coro</option>
+          <option data-motivo="concierto">Quiero proponer un concierto</option>
+          <option data-motivo="otro">Otra consulta</option>
+        </select>
+      </label>
+      <label>Nombre <input name="nombre" autocomplete="name" required></label>
+      <label>Teléfono (opcional) <input name="telefono" type="tel" autocomplete="tel"></label>
+      <label>Mensaje <textarea name="mensaje" required></textarea></label>
+      <button class="boton boton-rojo" type="submit">Preparar el correo</button>
+      <p id="aviso" role="status"></p>
+    </form>
+    <figure><img src="concierto-sol.webp" srcset="concierto-sol-800.webp 800w, concierto-sol.webp 1600w" sizes="(max-width: 56rem) 100vw, 50vw" width="1600" height="1197" alt="El coro en Villancicos en Sol, Comunidad de Madrid" loading="lazy">
+      <figcaption>Villancicos en Sol, Comunidad de Madrid</figcaption></figure>
+  </div>
+</section>
+</main>
+
+<footer class="pie">
+  <img class="pie-logo" src="logo.webp" width="640" height="549" alt="Coro góspel Song For My Father" loading="lazy">
+  <div>
+    <nav aria-label="Pie de página">
+    <a href="./">Inicio</a>
+    <a href="el-coro.html">El coro</a>
+    <a href="conciertos.html">Conciertos</a>
+    <a href="escuchanos.html">Escúchanos</a>
+    <a href="unete.html">Únete</a>
+    <a href="contacto.html">Contacto</a>
+    </nav>
+    <div class="enlaces" data-redes hidden></div>
+    <div class="enlaces" data-correo hidden></div>
+  </div>
+  <small>© 2026 Song For My Father Gospel Choir, Getafe</small>
+</footer>
 </body>
 </html>

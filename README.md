@@ -1,2 +1,15 @@
-# corogospelgetafe.github.io
-Web del Coro Góspel Song For My Father (SFMF), coro de Getafe (Madrid). Góspel con músicos en directo y conciertos solidarios con ONG y asociaciones culturales.
+# Web del coro góspel Song For My Father (Getafe)
+
+## Cambiar contenidos
+
+Casi todo lo del día a día está en `datos.js`: correo, redes sociales, conciertos y vídeos de YouTube.
+En GitHub: abre `datos.js`, pulsa el lápiz, edita y guarda con "Commit changes". La web se actualiza en un par de minutos.
+
+## Resto de archivos
+
+- `index.html`, `el-coro.html`, `conciertos.html`, `escuchanos.html`, `unete.html`, `contacto.html`: textos de cada página.
+- `404.html`: página que aparece cuando un enlace no existe.
+- `estilos.css`: diseño. Los colores están al principio.
+- `script.js`: menú, agenda, vídeos, formulario y visor de fotos.
+- `*.webp`: fotos. Cada una tiene una versión `-800` para móvil. Para cambiar una foto, sustituye las dos con el mismo nombre.
+- `compartir.jpg`: imagen que se ve al compartir la web en WhatsApp o redes.
