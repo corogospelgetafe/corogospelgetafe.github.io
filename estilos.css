@@ -118,6 +118,18 @@ figcaption{margin-top:.8rem;font-size:1rem}
 .causas{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.5rem,4vw,4rem)}
 .causas>div{border-top:4px solid var(--rojo);padding-top:1.2rem}
 .causas p{margin-top:.6rem}
+.tabla{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:44rem;text-align:left}
+th,td{padding:1rem 1.5rem 1rem 0;border-bottom:1px solid var(--plata);vertical-align:top}
+thead th{border-bottom:3px solid var(--tunica)}
+tbody th{font:800 1.6rem/1.1 var(--titulos)}
+.texto>h3{margin-top:1.8rem}
+.texto>h3+p{margin-top:.4rem}
+.letra{display:grid;grid-template-columns:repeat(2,minmax(0,26rem));gap:1.8rem clamp(2rem,6vw,5rem);margin:2.2rem 0}
+.letra p[lang]{font-weight:700}
+.lugares{max-width:none}
+.lugares li{grid-template-columns:minmax(0,24rem) minmax(0,1fr);gap:1rem clamp(2rem,5vw,5rem);padding:1.8rem 0;border-top:2px solid var(--tunica)}
+.lugares p+p{margin-top:.6rem}
 .vacio{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem 3rem}
 
 /* Fotos */
@@ -216,6 +228,7 @@ figcaption{margin-top:.8rem;font-size:1rem}
   .duo,.lleno{grid-template-columns:1fr}
   .preguntas{grid-template-columns:1fr}
   .videos{grid-template-columns:1fr}
+  .lugares li{grid-template-columns:1fr}
   .pie-datos{grid-template-columns:auto 1fr}
   .pie-datos .redes{grid-column:1/-1}
   .con-cartel{flex-direction:column}
@@ -230,6 +243,12 @@ figcaption{margin-top:.8rem;font-size:1rem}
   .agenda .boton{justify-self:start}
 }
 @media (max-width:44rem){
+  .letra{grid-template-columns:1fr;gap:.6rem}
+  table{min-width:0}
+  th:nth-child(4),td:nth-child(4){display:none}
+  th,td{padding-right:.8rem}
+  tbody th{font-size:1.4rem}
+  .letra p[lang]:not(:first-child){margin-top:1.6rem}
   .portada{--alto:min(50vh,112vw)}
   .cuello::before,.cuello picture{clip-path:polygon(0 0,100% 0,100% 80%,50% 100%,0 80%)}
   .cuello img{object-position:50% 38%}
