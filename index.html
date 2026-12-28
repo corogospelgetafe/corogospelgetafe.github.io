@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Coro Góspel en Getafe | Song For My Father (SFMF)</title>
-<meta name="description" content="Song For My Father, coro góspel de Getafe: conciertos solidarios con músicos en directo en la Comunidad de Madrid.">
+<title>Coro góspel en Getafe, Madrid | Song For My Father</title>
+<meta name="description" content="Coro gospel de Getafe con unas treinta voces y músicos en directo. Próximos conciertos en Madrid, vídeos y cómo cantar con nosotros.">
 <link rel="canonical" href="https://corogospelgetafe.github.io/">
 <meta name="theme-color" content="#171a4a">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
-<meta property="og:title" content="Coro Góspel en Getafe | Song For My Father (SFMF)">
-<meta property="og:description" content="Song For My Father, coro góspel de Getafe: conciertos solidarios con músicos en directo en la Comunidad de Madrid.">
+<meta property="og:title" content="Coro góspel en Getafe, Madrid | Song For My Father">
+<meta property="og:description" content="Coro gospel de Getafe con unas treinta voces y músicos en directo. Próximos conciertos en Madrid, vídeos y cómo cantar con nosotros.">
 <meta property="og:url" content="https://corogospelgetafe.github.io/">
 <meta property="og:image" content="https://corogospelgetafe.github.io/compartir.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -24,21 +24,53 @@
 <script src="script.js" defer></script>
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "MusicGroup",
-  "name": "Song For My Father",
-  "alternateName": "SFMF",
-  "genre": "Gospel",
-  "url": "https://corogospelgetafe.github.io/",
-  "image": "https://corogospelgetafe.github.io/compartir.jpg",
-  "foundingDate": "2011",
-  "email": "corosfmf@gmail.com",
-  "sameAs": [
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://corogospelgetafe.github.io/#web",
+   "url": "https://corogospelgetafe.github.io/",
+   "name": "Song For My Father",
+   "alternateName": [
+    "Coro góspel SFMF",
+    "Coro Gospel Getafe"
+   ],
+   "inLanguage": "es",
+   "publisher": {
+    "@id": "https://corogospelgetafe.github.io/#coro"
+   }
+  },
+  {
+   "@type": "MusicGroup",
+   "@id": "https://corogospelgetafe.github.io/#coro",
+   "name": "Song For My Father",
+   "alternateName": [
+    "SFMF",
+    "Coro Gospel Song For My Father",
+    "Coro góspel de Getafe"
+   ],
+   "description": "Coro góspel de Getafe (Madrid), fundado en 2011. Unas treinta voces dirigidas por Marta Morales que cantan en conciertos solidarios.",
+   "genre": [
+    "Góspel",
+    "Gospel"
+   ],
+   "url": "https://corogospelgetafe.github.io/",
+   "logo": "https://corogospelgetafe.github.io/favicon-192.png",
+   "image": "https://corogospelgetafe.github.io/compartir.jpg",
+   "foundingDate": "2011",
+   "email": "corosfmf@gmail.com",
+   "foundingLocation": {
+    "@type": "Place",
+    "name": "Getafe, Madrid, España"
+   },
+   "areaServed": "Comunidad de Madrid",
+   "sameAs": [
     "https://www.instagram.com/gospelsfmf/",
     "https://www.facebook.com/Coro.gospel.SFMF",
     "https://www.youtube.com/@corogospelsfmf9408"
-  ],
-  "foundingLocation": {"@type": "Place", "name": "Getafe, Madrid"}
+   ]
+  }
+ ]
 }
 </script>
 <script type="application/ld+json">
@@ -48,7 +80,7 @@
  "mainEntity": [
   {
    "@type": "Question",
-   "name": "¿Quiénes sois?",
+   "name": "¿Qué es Song For My Father?",
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Somos Song For My Father (SFMF), un coro góspel de Getafe, en la Comunidad de Madrid. Desde 2011 cantamos en conciertos solidarios. Somos unas treinta voces, dirigidas por Marta Morales. Conoce el coro."
@@ -83,7 +115,7 @@
    "name": "¿Cuánto cuesta la entrada?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Depende del concierto. Muchos son gratuitos y en otros hay entrada o donativo. Lo indicamos en cada fecha."
+    "text": "Depende del concierto. Unos son de entrada libre, otros piden un donativo y otros tienen entrada con precio. Lo indicamos en cada fecha."
    }
   },
   {
@@ -91,7 +123,7 @@
    "name": "¿Podéis cantar en un acto solidario?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Sí, colaboramos con ONG y asociaciones culturales. Cuéntanos tu proyecto con la fecha, el lugar y la causa."
+    "text": "Sí, colaboramos con ONG y asociaciones culturales. Aquí explicamos cómo organizar un concierto solidario y qué necesitamos saber."
    }
   },
   {
@@ -144,12 +176,12 @@
 
 <section class="seccion">
   <h2>Próximos conciertos</h2>
-  <!-- Las fechas se añaden en datos.js. Este texto se ve mientras no haya ninguna. -->
+  <!-- Las fechas se añaden en datos.js. script.js actualiza esta lista a partir de datos.js. -->
   <div data-conciertos="3">
-    <div class="vacio">
-      <p class="grande">Pronto anunciaremos nuevas fechas.</p>
-      <a class="boton" href="contacto.html?motivo=concierto">Proponer un concierto</a>
-    </div>
+    <ul class="agenda">
+      <li><time class="agenda-fecha" datetime="2027-01-03"><b>3</b><span>enero</span><span>2027</span></time><div class="agenda-info"><h3>Teatro Francisco Rabal de Pinto</h3><p>Domingo a las 19:00</p><p>C/ Alpujarras, s/n, Pinto</p><p class="agenda-agotado">Entradas agotadas</p></div></li>
+      <li><time class="agenda-fecha" datetime="2027-01-05"><b>5</b><span>enero</span><span>2027</span></time><div class="agenda-info"><h3>Serranillos del Valle</h3><p>Martes a las 17:00</p><p>Plaza del Puente, s/n, Serranillos del Valle</p><p class="agenda-entrada">Entrada gratuita</p></div></li>
+    </ul>
   </div>
 </section>
 
@@ -172,9 +204,9 @@
     <figure><img src="direccion.webp" srcset="direccion-800.webp 800w, direccion.webp 843w" sizes="(max-width: 56rem) 100vw, 45vw" width="843" height="1232" alt="Marta Morales, directora, con los brazos abiertos delante del coro" loading="lazy">
       <figcaption>Marta Morales, directora del coro</figcaption></figure>
     <div class="texto">
-      <h2>Góspel para transformar, ayudar y unir</h2>
-      <p class="grande">Nacimos en Getafe hace más de quince años. Hoy somos unas treinta voces de distintas edades, dirigidas por Marta Morales.</p>
-      <p>Somos una asociación sin ánimo de lucro y organizamos conciertos solidarios, la mayoría con batería, bajo y teclado.</p>
+      <h2>Cantamos góspel para ayudar a otros</h2>
+      <p class="grande">Song For My Father es un coro góspel de Getafe, al sur de Madrid. Desde 2011 llevamos esta música a teatros, parroquias, colegios y plazas.</p>
+      <p>Somos unas treinta voces, dirigidas por Marta Morales, y casi siempre nos acompañan batería, bajo y teclado. En nuestros conciertos se han recaudado fondos para Manos Unidas, para casas de acogida de niños en Arequipa (Perú) y para la asociación de esclerosis múltiple de Móstoles. Están todos en <a href="trayectoria.html">nuestra trayectoria</a>.</p>
       <div class="botones"><a class="boton" href="el-coro.html">Conocer el coro</a></div>
     </div>
   </div>
@@ -203,7 +235,7 @@
   <div class="texto">
     <h2>Organiza un concierto solidario</h2>
     <p class="grande">Colaboramos con ONG y asociaciones culturales. Cuéntanos tu proyecto y vemos cómo sumar nuestras voces.</p>
-    <div class="botones"><a class="boton" href="contacto.html?motivo=concierto">Proponer un concierto</a></div>
+    <div class="botones"><a class="boton" href="concierto-solidario.html">Cómo organizarlo</a></div>
   </div>
 </section>
 </main>
@@ -212,12 +244,12 @@
   <section class="preguntas" aria-labelledby="preguntas">
     <h2 id="preguntas">Preguntas frecuentes</h2>
     <div>
-      <details><summary>¿Quiénes sois?</summary><p>Somos Song For My Father (SFMF), un coro góspel de Getafe, en la Comunidad de Madrid. Desde 2011 cantamos en conciertos solidarios. Somos unas treinta voces, dirigidas por Marta Morales. <a href="el-coro.html">Conoce el coro</a>.</p></details>
+      <details><summary>¿Qué es Song For My Father?</summary><p>Somos Song For My Father (SFMF), un coro góspel de Getafe, en la Comunidad de Madrid. Desde 2011 cantamos en conciertos solidarios. Somos unas treinta voces, dirigidas por Marta Morales. <a href="el-coro.html">Conoce el coro</a>.</p></details>
       <details><summary>¿Dónde y cuándo ensayáis?</summary><p>Los viernes de 18:30 a 20:30 en el Centro Cívico Juan de la Cierva, Plaza de las Provincias, s/n, Getafe. Si quieres venir, escríbenos antes.</p></details>
       <details><summary>¿Cómo puedo entrar en el coro?</summary><p>Escríbenos desde la página de <a href="contacto.html?motivo=cantar">contacto</a> y cuéntanos quién eres y si has cantado antes. Te informaremos sobre los ensayos y cómo entrar.</p></details>
       <details><summary>¿Cuándo es el próximo concierto?</summary><p>Todas las fechas, con hora y dirección, están en la página de <a href="conciertos.html">conciertos</a>. También las anunciamos en nuestras redes.</p></details>
-      <details><summary>¿Cuánto cuesta la entrada?</summary><p>Depende del concierto. Muchos son gratuitos y en otros hay entrada o donativo. Lo indicamos en cada fecha.</p></details>
-      <details><summary>¿Podéis cantar en un acto solidario?</summary><p>Sí, colaboramos con ONG y asociaciones culturales. <a href="contacto.html?motivo=concierto">Cuéntanos tu proyecto</a> con la fecha, el lugar y la causa.</p></details>
+      <details><summary>¿Cuánto cuesta la entrada?</summary><p>Depende del concierto. Unos son de entrada libre, otros piden un donativo y otros tienen entrada con precio. Lo indicamos en cada fecha.</p></details>
+      <details><summary>¿Podéis cantar en un acto solidario?</summary><p>Sí, colaboramos con ONG y asociaciones culturales. Aquí explicamos <a href="concierto-solidario.html">cómo organizar un concierto solidario</a> y qué necesitamos saber.</p></details>
       <details><summary>¿Cantáis con músicos en directo?</summary><p>En la mayoría de nuestros conciertos nos acompañan batería, bajo y teclado.</p></details>
     </div>
   </section>
@@ -231,6 +263,9 @@
     <a href="escuchanos.html">Escúchanos</a>
     <a href="unete.html">Únete</a>
     <a href="contacto.html">Contacto</a>
+        <a href="trayectoria.html">Trayectoria</a>
+        <a href="concierto-solidario.html">Concierto solidario</a>
+        <a href="que-es-el-gospel.html">Qué es el góspel</a>
       </nav>
       <a href="mailto:corosfmf@gmail.com">corosfmf@gmail.com</a>
     </div>

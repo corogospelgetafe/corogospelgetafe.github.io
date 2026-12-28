@@ -9,6 +9,7 @@ En GitHub: abre `datos.js`, pulsa el lápiz, edita y guarda con "Commit changes"
 
 - `index.html`, `el-coro.html`, `conciertos.html`, `escuchanos.html`, `unete.html`, `contacto.html`: textos de cada página.
 - Las redes, el correo visible y las preguntas frecuentes están al final de cada página, dentro de `<footer>`. Si cambias algo ahí, repítelo en todas.
+- `trayectoria.html`, `concierto-solidario.html`, `que-es-el-gospel.html`: páginas de contenido, enlazadas desde el pie.
 - `404.html`: página que aparece cuando un enlace no existe.
 - `estilos.css`: diseño. Los colores están al principio.
 - `script.js`: menú, agenda, historia, vídeos, formulario y visor de fotos.

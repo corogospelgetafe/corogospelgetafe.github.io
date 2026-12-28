@@ -24,7 +24,7 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--blanco);color:var(--tinta);font:400 1.125rem/1.65 Figtree,system-ui,sans-serif}
 img{display:block;max-width:100%;height:auto}
 h1,h2,h3{font-family:var(--titulos);font-weight:800;line-height:1.04;margin:0;text-wrap:balance}
-h1{font-size:clamp(3.2rem,8vw,6.5rem)}
+h1{font-size:clamp(3rem,7vw,6rem)}
 h2{font-size:clamp(2.6rem,5.4vw,4.5rem)}
 h3{font-size:1.9rem;line-height:1.05}
 p{margin:0;max-width:36em;text-wrap:pretty}
@@ -111,6 +111,13 @@ figcaption{margin-top:.8rem;font-size:1rem}
 .anteriores{list-style:none;margin:0;padding:0;max-width:60rem}
 .anteriores li{display:grid;grid-template-columns:14rem 1fr;gap:.2rem 2rem;padding:.8rem 0;border-top:1px solid var(--plata)}
 .anteriores span{font-weight:600}
+.historial li{padding:1.4rem 0;border-color:var(--tunica)}
+.historial h3{font-size:1.6rem}
+.historial p{margin-top:.3rem}
+.fuente{font-size:1rem}
+.causas{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.5rem,4vw,4rem)}
+.causas>div{border-top:4px solid var(--rojo);padding-top:1.2rem}
+.causas p{margin-top:.6rem}
 .vacio{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem 3rem}
 
 /* Fotos */
@@ -216,7 +223,7 @@ figcaption{margin-top:.8rem;font-size:1rem}
   .cartel{flex:none;width:min(100%,24rem)}
   .duo-historia{grid-template-columns:minmax(0,24rem)}
   .duo-historia .texto{order:-1}
-  .anteriores li{grid-template-columns:1fr}
+  .anteriores li,.causas{grid-template-columns:1fr}
   .video-propio video{height:auto;max-height:78vh}
   .lleno>img{min-height:0;max-height:34rem}
   .agenda li{grid-template-columns:1fr}

@@ -72,7 +72,7 @@
       li.append(t, crear("span", "", c.titulo));
       lista.append(li);
     });
-    caja.append(lista); caja.hidden = false;
+    caja.replaceChildren(lista);
   });
   $$("[data-cartel]").forEach((caja) => {
     const c = D.cartel;
